@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>QuietType browser checks</title>
+<style>body{font:16px sans-serif;margin:2rem}input,textarea,[contenteditable]{display:block;width:35rem;min-height:2rem;margin:1rem 0;padding:.5rem}#editable{border:1px solid #888}</style>
+<input id="plain" type="text" autocomplete="off">
+<input id="react" type="text" autocomplete="off">
+<input id="password" type="password">
+<textarea id="area"></textarea>
+<div id="editable" contenteditable="true"></div>
+<div id="rich" contenteditable="true"></div>
+<textarea id="code" class="CodeMirror"></textarea>
+<div id="dynamic"></div>
+<div id="selection" contenteditable="true"></div>
+<script>
+  // A tiny synchronous controlled-input analogue: the input listener reads the value
+  // after each input event and renders it back, as a React controlled field does.
+  let reactState = '';
+  window.inputLog = [];
+  document.addEventListener('input', event => window.inputLog.push({ id:event.target.id, type:event.inputType, data:event.data, value:event.target.value }));
+  window.keyLog = [];
+  document.addEventListener('keydown', event => window.keyLog.push({ id:event.target.id, key:event.key, code:event.code, start:event.target.selectionStart }));
+  const reactInput = document.getElementById('react');
+  reactInput.addEventListener('input', () => {
+    reactState = reactInput.value;
+    const caret = reactInput.selectionStart;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(reactInput, reactState);
+    reactInput.setSelectionRange(caret, caret);
+  });
+  window.getReactState = () => reactState;
+  window.addEventListener('load', () => {
+    const node = document.createElement('textarea'); node.id = 'late'; document.getElementById('dynamic').append(node);
+  });
+</script></html>

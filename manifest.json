@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "QuietType — Offline Autocorrect",
+  "version": "1.1.0",
+  "description": "Quiet, local autocorrection for browser text fields.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["data/dictionary.js", "data/wordlist.js", "data/plainspell-corrections.js", "engine.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

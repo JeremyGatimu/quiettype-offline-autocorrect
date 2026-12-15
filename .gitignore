@@ -1,0 +1,3 @@
+node_modules/
+found data/*
+!found data/plainspell-most-misspelled-words.csv
